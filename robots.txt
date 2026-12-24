@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://serdalkkablan.github.io/portfolio/sitemap.xml
