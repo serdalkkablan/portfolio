@@ -160,8 +160,23 @@
   .vote-total b{color:var(--gold2)}
 
   /* photo frame */
-  .photo-box{text-align:center; margin-top:18px}
-  #frame-canvas{display:block; width:min(420px,100%); height:auto; margin:0 auto; border:1px solid var(--gold);
+  .selfie-art{position:relative; max-width:640px; margin:24px auto 0; padding:6px;
+    border:1px solid var(--gold); outline:1px solid rgba(212,175,90,.22); outline-offset:5px;
+    background:#0a2440; box-shadow:0 20px 46px rgba(0,0,0,.55); transform:rotate(-.5deg)}
+  .selfie-art svg{display:block; width:100%; height:auto}
+  .selfie-say{position:absolute; left:50%; bottom:0; transform:translate(-50%,50%) rotate(-2deg); z-index:2;
+    margin:0; white-space:nowrap; background:#fff8e7; color:#231a05;
+    font-family:Jost,sans-serif; font-weight:600; font-size:.92rem; letter-spacing:.14em; text-transform:uppercase;
+    padding:9px 20px; border:1px solid #a8842f; border-radius:999px; box-shadow:0 10px 24px rgba(0,0,0,.5)}
+  .cin{transform-box:fill-box; transform-origin:50% 100%; animation:cin-bob 2.8s ease-in-out infinite}
+  .cin.d2{animation-delay:.35s} .cin.d3{animation-delay:.7s} .cin.d4{animation-delay:1.05s} .cin.d5{animation-delay:1.4s}
+  @keyframes cin-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .flash{transform-box:fill-box; transform-origin:50% 50%; animation:flash-pulse 2.8s ease-in-out infinite}
+  @keyframes flash-pulse{0%,100%{opacity:.45; transform:scale(.82) rotate(0deg)}50%{opacity:1; transform:scale(1.12) rotate(12deg)}}
+  .photo-box{text-align:center; max-width:640px; margin:42px auto 0; padding:24px 16px 26px;
+    border:1px solid var(--line); background:var(--card)}
+  #frame-canvas{display:block; width:min(400px,100%); height:auto; margin:0 auto; border:1px solid var(--gold);
+    outline:1px solid rgba(212,175,90,.22); outline-offset:5px;
     box-shadow:0 18px 44px rgba(0,0,0,.55); background:#0a2440}
   .photo-actions{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:18px}
   .photo-actions label.btn{display:inline-flex; align-items:center}
@@ -237,7 +252,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .modal,.toast .inner{animation:none} .fall{display:none}
+    .modal,.toast .inner{animation:none} .fall{display:none} .cin,.flash{animation:none}
     .dish,.btn,.corner,.vote-row .fill{transition:none}
   }
 </style>
@@ -455,9 +470,214 @@
       <div class="sec-head">
         <div class="no">Ricordo della serata</div>
         <h2>Foto con cornice</h2>
-        <p>Scattate una foto, mettetela nella cornice ai limoni di Capri e scaricatela.</p>
+        <p>Stringetevi come i nostri cinque amici, scattate una foto e mettetela nella cornice ai limoni di Capri.</p>
         <div class="sec-orn" aria-hidden="true"><span>✦</span></div>
       </div>
+      <figure class="selfie-art" style="margin-bottom:0">
+        <svg id="selfie-art-svg" viewBox="0 0 720 360" role="img" aria-label="Cinque amici in stile Cin Ali che si fanno un selfie a Capri, con i Faraglioni e i limoni sullo sfondo">
+          <defs>
+            <linearGradient id="selfie-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#16406e"/><stop offset=".62" stop-color="#0a2440"/><stop offset="1" stop-color="#07182b"/>
+            </linearGradient>
+            <linearGradient id="selfie-screen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d9f0fb"/><stop offset="1" stop-color="#8fcbe8"/>
+            </linearGradient>
+          </defs>
+          <rect width="720" height="360" fill="url(#selfie-sky)"/>
+          <!-- stars and confetti -->
+          <g fill="#ffe9a8">
+            <circle cx="70" cy="42" r="2.4"/><circle cx="196" cy="30" r="2"/><circle cx="318" cy="52" r="2.4"/>
+            <circle cx="438" cy="28" r="2"/><circle cx="640" cy="46" r="2.4"/><circle cx="690" cy="110" r="2"/>
+            <circle cx="34" cy="128" r="2"/><circle cx="262" cy="76" r="1.8"/>
+          </g>
+          <g opacity=".92">
+            <rect x="150" y="52" width="13" height="5" rx="2" fill="#f5c518" transform="rotate(28 156 54)"/>
+            <rect x="286" y="34" width="13" height="5" rx="2" fill="#e86a5e" transform="rotate(-24 292 36)"/>
+            <rect x="404" y="66" width="13" height="5" rx="2" fill="#7fc4e8" transform="rotate(36 410 68)"/>
+            <rect x="486" y="40" width="13" height="5" rx="2" fill="#f0d48a" transform="rotate(-32 492 42)"/>
+            <rect x="612" y="86" width="13" height="5" rx="2" fill="#4c9a5f" transform="rotate(22 618 88)"/>
+            <circle cx="222" cy="104" r="4" fill="#f0d48a"/><circle cx="452" cy="104" r="4" fill="#e86a5e"/>
+            <circle cx="96" cy="92" r="4" fill="#7fc4e8"/>
+          </g>
+          <!-- Faraglioni and sea -->
+          <rect x="0" y="272" width="720" height="88" fill="#0b3357"/>
+          <g stroke="#7fc4e8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45">
+            <path d="M16 306 q16 -8 32 0 q16 8 32 0"/><path d="M636 310 q16 -8 32 0 q16 8 32 0"/>
+            <path d="M40 330 q16 -8 32 0 q16 8 32 0"/><path d="M612 334 q16 -8 32 0 q16 8 32 0"/>
+          </g>
+          <g fill="#0d2c4a" stroke="rgba(240,212,138,.4)" stroke-width="2.5">
+            <path d="M14 298 L56 196 L92 176 L128 216 L154 298 Z"/>
+            <path d="M516 298 L546 224 L576 298 Z"/>
+            <path d="M560 298 L604 186 L644 168 L684 220 L708 298 Z"/>
+            <path d="M296 294 L336 226 L380 294 Z" opacity=".55"/>
+          </g>
+          <ellipse cx="92" cy="262" rx="13" ry="23" fill="#0b3357"/>
+          <path d="M56 196 L92 176 L104 196" fill="none" stroke="#f0d48a" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+          <path d="M604 186 L644 168 L660 192" fill="none" stroke="#f0d48a" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+          <!-- lemon branches -->
+          <g>
+            <path d="M6 6 Q52 30 84 22" stroke="#2c5a38" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="38" cy="26" rx="20" ry="9" fill="#3e7d4e" transform="rotate(-28 38 26)"/>
+            <ellipse cx="76" cy="18" rx="18" ry="8" fill="#4c9a5f" transform="rotate(18 76 18)"/>
+            <ellipse cx="54" cy="52" rx="17" ry="13" fill="#f5c518" transform="rotate(-24 54 52)"/>
+            <ellipse cx="48" cy="47" rx="7" ry="4" fill="#ffe27a" transform="rotate(-24 48 47)"/>
+            <path d="M714 6 Q668 30 636 22" stroke="#2c5a38" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="682" cy="26" rx="20" ry="9" fill="#3e7d4e" transform="rotate(28 682 26)"/>
+            <ellipse cx="644" cy="18" rx="18" ry="8" fill="#4c9a5f" transform="rotate(-18 644 18)"/>
+            <ellipse cx="668" cy="52" rx="17" ry="13" fill="#f5c518" transform="rotate(24 668 52)"/>
+            <ellipse cx="662" cy="47" rx="7" ry="4" fill="#ffe27a" transform="rotate(24 662 47)"/>
+          </g>
+          <!-- terrace -->
+          <path d="M0 326 Q360 306 720 326 L720 360 L0 360 Z" fill="#081d34"/>
+          <path d="M0 326 Q360 306 720 326" fill="none" stroke="#d4af5a" stroke-width="3" opacity=".8"/>
+          <g fill="rgba(0,0,0,.35)">
+            <ellipse cx="128" cy="336" rx="44" ry="7"/><ellipse cx="244" cy="336" rx="44" ry="7"/>
+            <ellipse cx="365" cy="350" rx="52" ry="8"/><ellipse cx="492" cy="336" rx="44" ry="7"/>
+            <ellipse cx="618" cy="330" rx="40" ry="7"/>
+          </g>
+
+          <!-- 1: waving, lemon party hat, bow tie -->
+          <g class="cin">
+            <g stroke="#fff3d6" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M128 206 L88 178 L78 136"/>
+              <path d="M128 210 L172 234"/>
+              <path d="M128 258 L104 330 M128 258 L156 330"/>
+            </g>
+            <path d="M128 186 L128 258" stroke="#2f7fc4" stroke-width="13" stroke-linecap="round"/>
+            <path d="M104 330 h-14 M156 330 h14" stroke="#f0d48a" stroke-width="7" stroke-linecap="round"/>
+            <path d="M60 118 q-12 16 -6 34 M84 108 q-16 20 -10 42" stroke="#f0d48a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="128" cy="148" r="37" fill="#fff6df" stroke="#d4af5a" stroke-width="4"/>
+            <path d="M103 124 L152 116 L134 70 Z" fill="#f5c518"/>
+            <path d="M112 108 L143 103 M121 90 L138 87" stroke="#e86a5e" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="134" cy="68" r="9" fill="#e86a5e"/>
+            <circle cx="119" cy="146" r="4.5" fill="#14304d"/><circle cx="142" cy="146" r="4.5" fill="#14304d"/>
+            <path d="M114 158 Q130 174 148 157" stroke="#14304d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <circle cx="104" cy="159" r="7" fill="#f2a49b" opacity=".75"/><circle cx="155" cy="159" r="7" fill="#f2a49b" opacity=".75"/>
+            <path d="M128 192 L108 182 L108 202 Z M128 192 L148 182 L148 202 Z" fill="#f5c518"/>
+            <circle cx="128" cy="192" r="5" fill="#d4af5a"/>
+          </g>
+
+          <!-- 2: sunglasses, peace sign, one foot dancing -->
+          <g transform="rotate(5 244 332)"><g class="cin d2">
+            <g stroke="#fff3d6" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M242 202 L204 188 L196 148"/>
+              <path d="M242 206 L294 222"/>
+              <path d="M242 252 L218 330 M242 252 L268 284 L294 302"/>
+            </g>
+            <path d="M242 176 L242 252" stroke="#e86a5e" stroke-width="13" stroke-linecap="round"/>
+            <path d="M218 330 h-14 M294 302 l12 6" stroke="#f0d48a" stroke-width="7" stroke-linecap="round"/>
+            <path d="M196 148 L186 122 M196 148 L208 124" stroke="#fff3d6" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="242" cy="140" r="36" fill="#fff6df" stroke="#d4af5a" stroke-width="4"/>
+            <path d="M222 110 q4 -14 16 -16 M240 106 q8 -12 20 -10 M256 112 q12 -8 20 -2" stroke="#14304d" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <g>
+              <rect x="208" y="128" width="30" height="22" rx="8" fill="#10283f" stroke="#f0d48a" stroke-width="3.5"/>
+              <rect x="246" y="128" width="30" height="22" rx="8" fill="#10283f" stroke="#f0d48a" stroke-width="3.5"/>
+              <path d="M238 136 h8 M208 134 L200 128 M276 134 L284 128" stroke="#f0d48a" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M215 146 L228 132 M253 146 L266 132" stroke="#bfe3f2" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+            <path d="M224 160 Q242 180 262 159 Q242 168 224 160 Z" fill="#14304d"/>
+            <path d="M230 162 h24" stroke="#fff8e7" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="214" cy="158" r="7" fill="#f2a49b" opacity=".75"/><circle cx="270" cy="158" r="7" fill="#f2a49b" opacity=".75"/>
+          </g></g>
+
+          <!-- 4: hugging a big lemon, winking -->
+          <g transform="rotate(-5 492 332)"><g class="cin d4">
+            <g stroke="#fff3d6" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M492 208 L452 238 L468 254"/>
+              <path d="M492 208 L532 238 L516 254"/>
+              <path d="M492 256 L466 330 M492 256 L522 330"/>
+            </g>
+            <path d="M492 184 L492 256" stroke="#4c9a5f" stroke-width="13" stroke-linecap="round"/>
+            <path d="M466 330 h-14 M522 330 h14" stroke="#f0d48a" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="492" cy="148" r="36" fill="#fff6df" stroke="#d4af5a" stroke-width="4"/>
+            <path d="M468 126 L516 120 L500 76 Z" fill="#4c9a5f"/>
+            <path d="M477 110 L508 106 M486 92 L502 90" stroke="#fff8e7" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="500" cy="74" r="9" fill="#f5c518"/>
+            <circle cx="480" cy="146" r="4.5" fill="#14304d"/>
+            <path d="M498 146 q7 -6 14 0" stroke="#14304d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <path d="M476 158 Q492 174 510 157" stroke="#14304d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <circle cx="466" cy="159" r="7" fill="#f2a49b" opacity=".75"/><circle cx="518" cy="159" r="7" fill="#f2a49b" opacity=".75"/>
+            <ellipse cx="492" cy="238" rx="30" ry="23" fill="#f5c518" transform="rotate(-22 492 238)"/>
+            <ellipse cx="481" cy="229" rx="12" ry="6" fill="#ffe27a" transform="rotate(-22 481 229)"/>
+            <ellipse cx="514" cy="216" rx="14" ry="7" fill="#3e7d4e" transform="rotate(-32 514 216)"/>
+          </g></g>
+
+          <!-- 5: jumping, both arms up, wow face -->
+          <g class="cin d5">
+            <g stroke="#fff3d6" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M618 206 L578 176 L566 134"/>
+              <path d="M618 206 L656 174 L664 132"/>
+              <path d="M618 256 L596 288 L584 316 M618 256 L644 284 L658 306"/>
+            </g>
+            <path d="M618 188 L618 256" stroke="#d4af5a" stroke-width="13" stroke-linecap="round"/>
+            <path d="M584 316 h-14 M658 306 l13 5" stroke="#f0d48a" stroke-width="7" stroke-linecap="round"/>
+            <path d="M560 330 q10 8 24 4 M636 326 q14 6 26 -2" stroke="#7fc4e8" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+            <circle cx="618" cy="152" r="36" fill="#fff6df" stroke="#d4af5a" stroke-width="4"/>
+            <g fill="#14304d">
+              <circle cx="592" cy="124" r="11"/><circle cx="610" cy="114" r="12"/><circle cx="630" cy="114" r="12"/><circle cx="646" cy="126" r="10"/>
+            </g>
+            <path d="M618 104 L600 66 L638 62 Z" fill="#2f7fc4"/>
+            <path d="M610 84 L630 82" stroke="#fff8e7" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="619" cy="60" r="8" fill="#f5c518"/>
+            <circle cx="604" cy="150" r="4.5" fill="#14304d"/><circle cx="628" cy="150" r="4.5" fill="#14304d"/>
+            <path d="M596 138 q7 -6 14 -1 M620 137 q7 -5 14 1" stroke="#14304d" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="616" cy="168" rx="9" ry="11" fill="#14304d"/>
+            <ellipse cx="616" cy="173" rx="5" ry="4" fill="#e86a5e"/>
+            <circle cx="592" cy="163" r="7" fill="#f2a49b" opacity=".75"/><circle cx="642" cy="163" r="7" fill="#f2a49b" opacity=".75"/>
+          </g>
+
+          <!-- 3: front and centre, long selfie arm with phone -->
+          <g class="cin d3">
+            <g stroke="#fff3d6" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M365 234 L318 254 L304 216"/>
+              <path d="M365 284 L332 344 M365 284 L402 344"/>
+            </g>
+            <path d="M304 216 l-4 -16" stroke="#fff3d6" stroke-width="7" stroke-linecap="round"/>
+            <path d="M365 218 L365 284" stroke="#f5c518" stroke-width="15" stroke-linecap="round"/>
+            <path d="M332 344 h-16 M402 344 h16" stroke="#f0d48a" stroke-width="8" stroke-linecap="round"/>
+            <!-- the long selfie arm -->
+            <path d="M365 232 L454 188 L524 112" stroke="#fff3d6" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="365" cy="174" r="45" fill="#fff6df" stroke="#d4af5a" stroke-width="4.5"/>
+            <path d="M336 142 L386 132 L374 74 Z" fill="#d4af5a"/>
+            <path d="M347 120 L380 114 M356 98 L378 94" stroke="#fff8e7" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="374" cy="72" r="10" fill="#e86a5e"/>
+            <path d="M334 156 q9 -8 18 -2 M372 154 q9 -6 18 0" stroke="#14304d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <circle cx="347" cy="168" r="5.5" fill="#14304d"/><circle cx="384" cy="168" r="5.5" fill="#14304d"/>
+            <path d="M338 188 Q365 216 394 187 Q365 200 338 188 Z" fill="#14304d"/>
+            <path d="M346 191 h40" stroke="#fff8e7" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="366" cy="200" rx="10" ry="6" fill="#e86a5e"/>
+            <circle cx="332" cy="186" r="8.5" fill="#f2a49b" opacity=".8"/><circle cx="400" cy="186" r="8.5" fill="#f2a49b" opacity=".8"/>
+            <path d="M365 224 L342 212 L342 236 Z M365 224 L388 212 L388 236 Z" fill="#e86a5e"/>
+            <circle cx="365" cy="224" r="6" fill="#c24e43"/>
+            <!-- phone -->
+            <g transform="rotate(14 550 84)">
+              <rect x="520" y="36" width="60" height="96" rx="11" fill="#10283f" stroke="#f0d48a" stroke-width="5"/>
+              <rect x="529" y="48" width="42" height="64" rx="5" fill="url(#selfie-screen)"/>
+              <g fill="#fff6df" stroke="#d4af5a" stroke-width="1.6">
+                <circle cx="538" cy="76" r="5"/><circle cx="550" cy="71" r="6"/><circle cx="562" cy="76" r="5"/>
+              </g>
+              <path d="M538 82 v12 M550 78 v16 M562 82 v12" stroke="#14304d" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="550" cy="102" rx="8" ry="6" fill="#f5c518" transform="rotate(-22 550 102)"/>
+              <circle cx="550" cy="122" r="4" fill="#f0d48a"/>
+            </g>
+            <path d="M516 104 q-8 10 -2 20 M524 96 q-10 8 -8 20" stroke="#fff3d6" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <g class="flash" stroke="#ffe27a" stroke-width="5" stroke-linecap="round">
+              <path d="M598 22 v-14 M598 62 v14 M578 42 h-14 M618 42 h14 M584 28 l-10 -10 M612 28 l10 -10 M584 56 l-10 10 M612 56 l10 10"/>
+            </g>
+            <circle cx="598" cy="42" r="8" fill="#fff3c4"/>
+          </g>
+          <!-- lemons at their feet -->
+          <g>
+            <ellipse cx="58" cy="338" rx="20" ry="15" fill="#f5c518" transform="rotate(-24 58 338)"/>
+            <ellipse cx="51" cy="332" rx="8" ry="4.5" fill="#ffe27a" transform="rotate(-24 51 332)"/>
+            <ellipse cx="82" cy="320" rx="14" ry="7" fill="#3e7d4e" transform="rotate(-30 82 320)"/>
+            <ellipse cx="664" cy="340" rx="20" ry="15" fill="#f5c518" transform="rotate(24 664 340)"/>
+            <ellipse cx="657" cy="334" rx="8" ry="4.5" fill="#ffe27a" transform="rotate(24 657 334)"/>
+            <ellipse cx="640" cy="322" rx="14" ry="7" fill="#3e7d4e" transform="rotate(30 640 322)"/>
+          </g>
+        </svg>
+        <p class="selfie-say" id="selfie-say">Dite… «Limone!»</p>
+      </figure>
       <div class="photo-box">
         <canvas id="frame-canvas" width="1080" height="1350" aria-label="Anteprima della foto con cornice di Capri"></canvas>
         <div class="photo-actions">
@@ -547,7 +767,7 @@
         "Dalla Polonia il rosso della barbabietola, dall'Italia le lenticchie della fortuna.",
         "Dal palazzo del sultano alla tavola di Capri: l'Hünkâr Beğendi, e non solo.",
         "Assaggiate tutto, poi votate il vostro piatto del cuore. I voti si contano solo su questo telefono, per questa sera. Chi vince la serata?",
-        "Scattate una foto, mettetela nella cornice ai limoni di Capri e scaricatela.",null],
+        "Stringetevi come i nostri cinque amici, scattate una foto e mettetela nella cornice ai limoni di Capri.",null],
       voteTotal0:"Ancora nessun voto — il primo tocco è vostro.",voteLeader:"In testa: ",voteTie:"Pareggio in testa: ",
       voteTail1:" — 1 voto finora, contati su questo telefono.",voteTailN:" — {n} voti finora, contati su questo telefono.",
       voteFor:"Vota ",crown:"✦ In testa",votesWord:"voti",photoBtn:"Scatta o scegli foto",downloadBtn:"Scarica la foto",
@@ -559,7 +779,8 @@
       toastKicker:"Capri · Mezzanotte",toastTitle1:"Buon Anno",toastTitleGold:"2027!",
       toastP:"Cin cin! Che il nuovo anno vi porti salute, tavole piene e amici veri — come stasera.",
       toastAgain:"Ancora fuochi!",toastClose:"Chiudi",frameTitle:"Buon Anno 2027!",
-      frameDate:"31 dicembre 2026 · Notte di San Silvestro"},
+      frameDate:"31 dicembre 2026 · Notte di San Silvestro",selfieSay:"Dite… «Limone!»",
+      selfieAlt:"Cinque amici in stile Cin Ali che si fanno un selfie a Capri, con i Faraglioni e i limoni sullo sfondo"},
     pl:{kicker:"Capri · Noc Sylwestrowa",title1:"Menu",titleGold:"Wieczoru",
       sub:"Menu Wieczoru, z kuchni Casa Caso",
       date:'31 grudnia 2026 &nbsp;·&nbsp; <b>Pomyślnego 2027 roku</b>',countLbl:"Do północy zostało",
@@ -572,7 +793,7 @@
         "Z Polski czerwień buraków, z Włoch soczewica na szczęście.",
         "Z pałacu sułtana na stół na Capri: Hünkâr Beğendi i nie tylko.",
         "Spróbujcie wszystkiego, a potem zagłosujcie na danie najbliższe sercu. Głosy zliczane są tylko na tym telefonie i tylko dziś wieczorem. Które danie wygra ten wieczór?",
-        "Zróbcie zdjęcie, włóżcie je w cytrynową ramkę z Capri i pobierzcie.",null],
+        "Przytulcie się jak nasza piątka przyjaciół, zróbcie zdjęcie i włóżcie je w cytrynową ramkę z Capri.",null],
       voteTotal0:"Jeszcze nikt nie głosował — pierwszy głos należy do Was.",voteLeader:"Na prowadzeniu: ",voteTie:"Remis na prowadzeniu: ",
       voteTail1:" — 1 głos do tej pory, liczony na tym telefonie.",voteTailN:" — {n} głosów do tej pory, liczonych na tym telefonie.",
       voteFor:"Mój głos: ",crown:"✦ Na prowadzeniu",votesWord:"głosów",photoBtn:"Zrób lub wybierz zdjęcie",downloadBtn:"Pobierz zdjęcie",
@@ -584,7 +805,8 @@
       toastKicker:"Capri · Północ",toastTitle1:"Szczęśliwego Nowego Roku",toastTitleGold:"2027!",
       toastP:"Na zdrowie! Niech nowy rok przyniesie Wam zdrowie, pełne stoły i prawdziwych przyjaciół — tak jak dziś wieczorem.",
       toastAgain:"Jeszcze fajerwerki!",toastClose:"Zamknij",frameTitle:"Szczęśliwego Nowego Roku 2027!",
-      frameDate:"31 grudnia 2026 · Noc Sylwestrowa"},
+      frameDate:"31 grudnia 2026 · Noc Sylwestrowa",selfieSay:"Powiedzcie… «Cytryna!»",
+      selfieAlt:"Pięcioro przyjaciół w stylu Cin Ali robiących sobie selfie na Capri, z Faraglioni i cytrynami w tle"},
     tr:{kicker:"Capri · Yılbaşı Gecesi",title1:"Akşamın",titleGold:"Menüsü",
       sub:"Akşamın Menüsü, Casa Caso mutfağından",
       date:'31 Aralık 2026 &nbsp;·&nbsp; <b>Hoş geldin 2027</b>',countLbl:"Gece yarısına kalan süre",
@@ -597,7 +819,7 @@
         "Polonya'dan pancarın kırmızısı, İtalya'dan bereket mercimeği.",
         "Sultanın sarayından Capri sofrasına: Hünkâr Beğendi ve daha fazlası.",
         "Her şeyi tadın, sonra gönlünüzdeki yemeğe oy verin. Oylar yalnızca bu telefonda, bu akşam için sayılıyor. Gecenin galibi kim olacak?",
-        "Bir fotoğraf çekin, Capri limonlu çerçeveye koyun ve indirin.",null],
+        "Beş arkadaşımız gibi birbirinize sokulun, bir fotoğraf çekin ve Capri limonlu çerçeveye koyun.",null],
       voteTotal0:"Henüz oy yok — ilk dokunuş sizin.",voteLeader:"Önde: ",voteTie:"Beraberlik: ",
       voteTail1:" — şimdiye kadar 1 oy, bu telefonda sayılıyor.",voteTailN:" — şimdiye kadar {n} oy, bu telefonda sayılıyor.",
       voteFor:"Oy ver: ",crown:"✦ Önde",votesWord:"oy",photoBtn:"Fotoğraf çek veya seç",downloadBtn:"Fotoğrafı indir",
@@ -609,7 +831,8 @@
       toastKicker:"Capri · Gece Yarısı",toastTitle1:"Mutlu Yıllar",toastTitleGold:"2027!",
       toastP:"Şerefe! Yeni yıl size sağlık, dolu sofralar ve gerçek dostlar getirsin — tıpkı bu akşam gibi.",
       toastAgain:"Havai fişekler bir daha!",toastClose:"Kapat",frameTitle:"Mutlu Yıllar 2027!",
-      frameDate:"31 Aralık 2026 · Yılbaşı Gecesi"},
+      frameDate:"31 Aralık 2026 · Yılbaşı Gecesi",selfieSay:"Deyin bakalım… «Limon!»",
+      selfieAlt:"Capri'de Faraglioni ve limonların önünde selfie çeken beş Cin Ali arkadaşı"},
     nap:{kicker:"Capri · 'A Notte 'e San Silvestro",title1:"'O Menù d''a",titleGold:"Serata",
       sub:"'O Menù d''a Serata, d''a cucina 'e Casa Caso",
       date:"31 'e Dicembre 2026 &nbsp;·&nbsp; <b>Buon 2027</b>",countLbl:"Â mezzanotte mancano",
@@ -622,7 +845,7 @@
         "D''a Pulonia 'o russo d''a barbabietola, d''Italia 'e lenticchie d''a fortuna.",
         "D''o palazzo d''o Sultano 'ncopp' 'a tavula 'e Capri: l'Hünkâr Beğendi, e nun sulo chisto.",
         "Assaggiate tutto, po' vutate 'o piatto d''o core vuosto. 'E vote se contano sulo 'ncopp' a stu telefono, pe' stanotte. Chi vence 'a serata?",
-        "Facite na foto, mettitela dint' 'a curnice 'e limune 'e Capri e scaricatela.",null],
+        "Stringiteve comme 'e cinche amice nuoste, facite na foto e mettitela dint' 'a curnice 'e limune 'e Capri.",null],
       voteTotal0:"Ancora nisciuno voto — 'o primmo tucco è 'o vuosto.",voteLeader:"Annanz' a tutte: ",voteTie:"Pareggio annanze: ",
       voteTail1:" — 1 voto fin' a mo', cuntato 'ncopp' a stu telefono.",voteTailN:" — {n} vote fin' a mo', cuntate 'ncopp' a stu telefono.",
       voteFor:"Vota ",crown:"✦ Annanze",votesWord:"vote",photoBtn:"Fa' o sciglie 'a foto",downloadBtn:"Scarica 'a foto",
@@ -634,7 +857,8 @@
       toastKicker:"Capri · Mezzanotte",toastTitle1:"Buon Anno",toastTitleGold:"2027!",
       toastP:"Cin cin! Ca l'anno nuovo ve porta salute, tavule chiene e amice vere — comme stanotte.",
       toastAgain:"Ancora fuoche!",toastClose:"Chiure",frameTitle:"Buon Anno 2027!",
-      frameDate:"31 dicembre 2026 · Notte 'e San Silvestro"}
+      frameDate:"31 dicembre 2026 · Notte 'e San Silvestro",selfieSay:"Dicite… «Limone!»",
+      selfieAlt:"Cinche amice in stile Cin Ali ca se fanno nu selfie a Capri, cu' 'e Faraglioni e 'e limune annanze"}
   };
   function T(){ return UI[curLang] || UI.it; }
   /* dish translations: [name, ingredients, tag, description, story]; Italian is read from the page */
@@ -1043,6 +1267,8 @@
     renderVotes();
     q('label[for="photo-input"]').textContent = t.photoBtn;
     document.getElementById("btn-download").textContent = t.downloadBtn;
+    document.getElementById("selfie-say").textContent = t.selfieSay;
+    document.getElementById("selfie-art-svg").setAttribute("aria-label", t.selfieAlt);
     q(".toast-box p").textContent = t.toastBoxP;
     q("footer .big").textContent = t.footerBig;
     q("footer p:not(.big)").textContent = t.footerP;
