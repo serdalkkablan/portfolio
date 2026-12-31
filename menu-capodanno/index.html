@@ -55,12 +55,21 @@
   .c-bl{bottom:-16px; left:-4px; transform:rotate(14deg)}
   .c-br{bottom:-16px; right:-4px; transform:rotate(-22deg) scaleX(-1)}
 
-  .langbar{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:22px 58px 0; position:relative; z-index:6; pointer-events:none}
-  .langbtn{pointer-events:auto; font-family:Jost,sans-serif; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; cursor:pointer;
-    background:transparent; color:var(--muted); border:1px solid rgba(212,175,90,.4); border-radius:999px;
-    padding:10px 16px; min-height:44px; transition:background .2s,color .2s,border-color .2s}
-  .langbtn:hover,.langbtn:focus-visible{border-color:var(--gold); color:var(--gold2); outline:none}
-  .langbtn.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#231a05; border-color:#a8842f; font-weight:600}
+  .langbar{display:grid; grid-template-columns:1.05fr .9fr .85fr 1.2fr; gap:3px; width:min(620px,calc(100% - 24px));
+    margin:22px auto 0; padding:4px; position:relative; z-index:6; pointer-events:none;
+    background:rgba(3,14,28,.72); border:1px solid rgba(212,175,90,.55); border-radius:999px;
+    box-shadow:0 10px 26px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,248,231,.08)}
+  .langbtn{pointer-events:auto; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:0;
+    font-family:Jost,sans-serif; font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; cursor:pointer;
+    background:transparent; color:var(--muted); border:1px solid transparent; border-radius:999px;
+    padding:10px 8px; min-height:46px; transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+  .langbtn .flag{font-size:1.08rem; line-height:1; flex:0 0 auto}
+  .langbtn .nap-flag{flex:0 0 auto; width:22px; height:15px; border-radius:3px; border:1px solid rgba(240,212,138,.85);
+    background:linear-gradient(180deg,#1d5fa8 0 58%,#d4af5a 58% 72%,#0a2440 72% 100%);
+    box-shadow:inset 0 0 0 1px rgba(3,14,28,.35)}
+  .langbtn:hover,.langbtn:focus-visible{border-color:rgba(212,175,90,.65); color:var(--gold2); outline:none}
+  .langbtn.active{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#231a05; border-color:#a8842f; font-weight:600;
+    box-shadow:0 5px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.45)}
   .hero{position:relative; text-align:center; padding:0 18px}
   .hero-img{margin:26px auto 0; max-width:720px; border:1px solid var(--gold); padding:6px; background:#0a2440;
     box-shadow:0 18px 44px rgba(0,0,0,.55); cursor:pointer}
@@ -190,6 +199,10 @@
   @keyframes spin{to{transform:rotate(360deg)}}
 
   @media (max-width:520px){
+    .langbar{width:calc(100% - 16px); margin-top:18px}
+    .langbtn{font-size:.68rem; letter-spacing:.03em; gap:4px; padding:9px 3px; min-height:44px}
+    .langbtn .flag{font-size:.95rem}
+    .langbtn .nap-flag{width:18px; height:13px}
     .dish{gap:12px; padding:18px 2px}
     .dish .thumb{flex-basis:66px; width:66px; height:66px}
     .corner{width:52px; height:52px}
@@ -226,12 +239,11 @@
     <button class="corner c-bl" data-lemons aria-label="Pioggia di limoni"><svg><use href="#lemon"/></svg></button>
     <button class="corner c-br" data-lemons aria-label="Pioggia di limoni"><svg><use href="#lemon"/></svg></button>
 
-    <nav class="langbar" aria-label="Lingua / Language">
-      <button class="langbtn active" data-lang="it" aria-pressed="true">Italiano</button>
-      <button class="langbtn" data-lang="en" aria-pressed="false">English</button>
-      <button class="langbtn" data-lang="pl" aria-pressed="false">Polski</button>
-      <button class="langbtn" data-lang="tr" aria-pressed="false">Türkçe</button>
-      <button class="langbtn" data-lang="nap" aria-pressed="false">Napoletano</button>
+    <nav class="langbar" role="tablist" aria-label="Lingua">
+      <button class="langbtn active" type="button" role="tab" data-lang="it" aria-selected="true"><span class="flag" aria-hidden="true">🇮🇹</span><span>Italiano</span></button>
+      <button class="langbtn" type="button" role="tab" data-lang="tr" aria-selected="false" tabindex="-1"><span class="flag" aria-hidden="true">🇹🇷</span><span>Türkçe</span></button>
+      <button class="langbtn" type="button" role="tab" data-lang="pl" aria-selected="false" tabindex="-1"><span class="flag" aria-hidden="true">🇵🇱</span><span>Polski</span></button>
+      <button class="langbtn" type="button" role="tab" data-lang="nap" aria-selected="false" tabindex="-1"><span class="nap-flag" aria-hidden="true"></span><span>Napoletano</span></button>
     </nav>
 
     <header class="hero">
@@ -508,30 +520,6 @@
       toastP:"Cin cin! Che il nuovo anno vi porti salute, tavole piene e amici veri — come stasera.",
       toastAgain:"Ancora fuochi!",toastClose:"Chiudi",frameTitle:"Buon Anno 2027!",
       frameDate:"31 dicembre 2026 · Notte di San Silvestro"},
-    en:{kicker:"Capri · New Year's Eve",title1:"Menu of the",titleGold:"Evening",
-      sub:"Italy, Poland and Turkey at the same table — three traditions, one toast.",
-      date:'31 December 2026 &nbsp;·&nbsp; <b>Happy 2027</b>',countLbl:"Until midnight",
-      midnightLbl:"It is midnight —",midnightNums:"Happy New Year!",toastBtn:"Toast!",music:"Music",musicOn:"Music: on",
-      lemons:"Lemon rain",fireworks:"Fireworks",
-      hint:"Tap a dish to see its photo and read its story — every dish has one. And try tapping the lemons in the corners.",
-      secNo:["To begin","The heart of the dinner","The festive dishes","Over to you","A keepsake of the evening","At midnight"],
-      secTitle:["Starters","First Courses","Main Courses","The favourite dish","Framed photo","The toast"],
-      secP:["Five bites to share, between the garden, the woods and the table of Capri.",
-        "From Poland, the red of beetroot; from Italy, the lucky lentils.",
-        "From the Sultan's palace to the table of Capri: Hünkâr Beğendi, and more.",
-        "Taste everything, then vote for the dish closest to your heart. Who wins the evening?",
-        "Take a photo, put it in the Capri lemon frame and download it.",null],
-      voteTotal0:"No votes yet — the first tap is yours.",voteLeader:"In the lead: ",voteTie:"Tied in the lead: ",
-      voteTail1:" — 1 vote so far, counted on this phone.",voteTailN:" — {n} votes so far, counted on this phone.",
-      voteFor:"Vote for ",crown:"✦ In the lead",votesWord:"votes",photoBtn:"Take or choose a photo",downloadBtn:"Download the photo",
-      toastBoxP:"Glasses up, all together: tap the button and let the fireworks begin.",toastBoxBtn:"Cheers — Happy 2027!",
-      footerBig:"Happy New Year!",footerP:"May 2027 bring you full tables, true friends and plenty of Capri lemons. Cheers!",
-      lemonAria:"Lemon rain",heroTitle:"Tap for fireworks",storyTag:"The story",
-      storyBtn:"The story of the dish",storyHide:"Hide the story",storyTitle:"The story",prev:"‹ Previous",next:"Next ›",close:"Close",
-      toastKicker:"Capri · Midnight",toastTitle1:"Happy New Year",toastTitleGold:"2027!",
-      toastP:"Cheers! May the new year bring you health, full tables and true friends — like tonight.",
-      toastAgain:"More fireworks!",toastClose:"Close",frameTitle:"Happy New Year 2027!",
-      frameDate:"31 December 2026 · New Year's Eve"},
     pl:{kicker:"Capri · Noc Sylwestrowa",title1:"Menu",titleGold:"Wieczoru",
       sub:"Włochy, Polska i Turcja przy jednym stole — trzy tradycje, jeden toast.",
       date:'31 grudnia 2026 &nbsp;·&nbsp; <b>Szczęśliwego 2027</b>',countLbl:"Do północy zostało",
@@ -608,20 +596,6 @@
   function T(){ return UI[curLang] || UI.it; }
   /* dish translations: [name, ingredients, tag, description, story]; Italian is read from the page */
   var DISH_I18N = {
-  en:[
-   ["Crostino with broccoli cream, burrata and confit tomatoes","Crostino, broccoli cream, fresh burrata and confit cherry tomatoes.","Italy","Crisp bread, the sweet green of broccoli cream, fresh burrata melting over it and confit tomatoes. The first bite of the evening.","The crostino was born from no-waste cooking: bread toasted until crisp, ready to carry whatever the season offers. Tonight it meets Puglia through burrata, created in Andria so the mozzarella trimmings would not be wasted, famous for its creamy heart. On broccoli cream, with slow-cooked confit tomatoes, it brings a little summer sun into the heart of winter."],
-   ["Crostino with the scents of the woods","Smoked burrata cream, porcini mushrooms and chopped walnuts.","Italy · scents of the woods","Smoked burrata cream, fragrant porcini and crunchy chopped walnuts: the woods in one bite.","Porcini are the kings of Italian woods: meaty, fragrant, gathered at dawn after the rain and celebrated every autumn. Here they meet a smoked burrata cream that gathers their earthy scent and turns it velvety, while chopped walnuts add crunch and that toasted flavour of the undergrowth. A crostino that smells of a walk among the trees, served in Capri on the brightest night of the year."],
-   ["Prosciutto crudo rolls with rocket","White sandwich bread, prosciutto crudo and rocket.","Italy","Soft white bread, delicate prosciutto crudo and fresh peppery rocket, rolled into little spirals.","Prosciutto crudo is one of the oldest arts of the Italian table: salt, air and time turn a leg of pork into something sweet and delicate, a technique the Romans already knew. Rocket grows wild all over the Mediterranean and has that peppery bite that wakes the palate. Rolled in soft crustless bread, they make the perfect bite to open the party: small, elegant, made for sharing."],
-   ["Puff pastry roses with courgettes and speck","Courgettes and speck wrapped in puff pastry, with taleggio and fontina fondue.","Italy","Little puff pastry roses with courgettes and speck, served with a warm taleggio and fontina fondue.","Here the Alps meet the garden. Speck is the smoked ham of South Tyrol, born to preserve meat through long mountain winters; taleggio comes from the Lombard valleys and fontina from the Aosta Valley — two cheeses that melt together into a fragrant, enveloping fondue. The puff pastry, rolled into a rose with courgettes and speck, brings them to the table in celebration: a flower you can eat, to begin the year with beauty."],
-   ["Leek rolls with a potato and curry heart","Stuffed leek rolls, finished with balsamic vinegar glaze.","Italy · a touch of curry","Tender leek leaves embracing a heart of potato and curry, finished with balsamic vinegar glaze.","The leek is an ancient vegetable, loved by Egyptians and Romans alike, sweet and delicate when cooked slowly. Tonight it embraces a potato heart with a hint of curry, the spice blend that arrived from India along the merchants' routes. To finish, balsamic glaze, the «black gold» of Modena. And green, as everyone knows, is the colour of hope: perfect for the year that is beginning."],
-   ["Barszcz z uszkami","Beetroot soup served with small handmade dumplings filled with cabbage and mushrooms.","Polish tradition","Polish tradition: the red beetroot soup with its small handmade dumplings, the uszka, filled with cabbage and mushrooms.","In Poland, barszcz is the colour of winter celebrations: a ruby-red beetroot broth, sweet and lightly tangy. In it swim the uszka, «little ears»: tiny handmade dumplings of paper-thin pasta, filled with cabbage and mushrooms. The Polish Christmas Eve, Wigilia, begins exactly like this — with this steaming soup, when the first star appears in the sky. Tonight we bring it to Capri, to close the year with a little northern magic."],
-   ["Traditional lentils with pork rind","Lentils slow-cooked with pork rind.","Italy · a wish for prosperity","The lucky dish of New Year's Eve: every lentil is a coin, and after midnight you eat at least a spoonful for prosperity in the new year.","On New Year's Eve in Italy, lentils are not a side dish: they are a wish. Their shape recalls small coins, and tradition says that eating at least a spoonful after midnight brings prosperity all year long. It is an ancient custom — the Romans already exchanged lentils as a gift of good omen. Slow-cooked with pork rind, as festive peasant cooking demands, they turn soft and rich. So: one spoonful for luck, the second for pleasure."],
-   ["Hünkâr Beğendi – The Sultan's Delight","A speciality of Ottoman tradition: tender beef with a velvety aubergine cream.","Turkey · Ottoman tradition","«The Sultan's Delight»: tender beef resting on a velvety aubergine cream. The Ottoman speciality that closes the year in grand style.","Legend tells that in the nineteenth century, in Istanbul, the wife of Napoleon III introduced Sultan Abdülaziz's cooks to béchamel sauce. The palace cooks joined it with an ingredient all their own: aubergines roasted over the flame, smoky and reduced to a cream. On top, the tenderest beef. The Sultan tasted, smiled and said: «Beğendim» — I like it. Since then the dish is called Hünkâr Beğendi: «the Sultan approved». Tonight, you are the Sultan."],
-   ["Pork loin with the scent of the woods","Roast pork loin with a mushroom sauce.","Italy · scent of the woods","Slowly roasted pork loin, sliced at the moment, with a mushroom sauce that smells of the woods.","The name has a delicious legend. In fifteenth-century Florence, during a council with Greek guests, a roast pork was served so good that the diners kept exclaiming «àrista!», Greek for «the best». The Florentines understood that must be the name of the dish — and the arista has been called that ever since. True or not, the story says it all: it is the noble cut of pork, roasted slowly, tonight with a mushroom sauce scented of the woods."],
-   ["Beer chicken","Oven chicken deglazed with beer.","Italy","Oven chicken, golden and deglazed with beer, until the sauce turns glossy and fragrant.","Cooking meat in beer is an old idea from northern Europe, where beer was the everyday drink and made even the toughest cuts tender. In Italy, chicken deglazed with beer became a home-cooking classic: in the oven it turns golden, and the beer becomes a glossy sauce, sweet and lightly bitter. A simple, generous dish, the kind that perfumes the whole house and pleases everyone."],
-   ["Golden new potatoes from the oven","New potatoes roasted with aromatic herbs.","Italy","New potatoes roasted golden with aromatic herbs, crisp outside and soft inside.","Potatoes arrived in Europe from the Americas in the sixteenth century and at first nobody trusted them: too strange, too new. It took two centuries for them to become everyone's food — and today a festive table without potatoes feels incomplete. The new ones, small with thin skins, turn golden and crisp in the oven, scented with herbs. In Mediterranean tradition herbs are also memory: tonight they remind us of the year that ends, while we toast the one that begins."],
-   ["Fresh fennel salad","Crisp, fresh fennel from Pietro's garden.","From Pietro's garden","Crisp, fresh fennel, just picked from Pietro's garden: the light pause before the toast.","Fennel has a curious history: in ancient Greece it was called «marathron» — and it even gave its name to the Battle of Marathon, fought on a plain full of wild fennel. In Italy it is the king of winter salads, crisp and scented with anise. There is also a saying: «slicing the fennel» meant deceiving, because innkeepers served it before bad wine to mask its taste. Tonight no tricks: only fresh, crisp fennel from Pietro's garden, to refresh the palate before the toast."]
-  ],
   pl:[
    ["Crostino z kremem brokułowym, burratą i pomidorkami confit","Crostino, krem brokułowy, świeża burrata i pomidorki confit.","Włochy","Chrupiące pieczywo, słodka zieleń kremu brokułowego, świeża burrata i pomidorki confit. Pierwszy kęs wieczoru.","Crostino narodziło się z kuchni niemarnowania: chleb opieczony na chrupko, gotowy przyjąć to, co daje sezon. Dziś spotyka Apulię dzięki burracie, powstałej w Andrii, by nie marnować skrawków mozzarelli, słynnej z kremowego serca. Na kremie brokułowym, z wolno gotowanymi pomidorkami confit, wnosi trochę letniego słońca w środek zimy."],
    ["Crostino o zapachu lasu","Krem z wędzonej burraty, borowiki i posiekane orzechy włoskie.","Włochy · zapachy lasu","Krem z wędzonej burraty, pachnące borowiki i chrupiące orzechy: las w jednym kęsie.","Borowiki to królowie włoskich lasów: mięsiste, pachnące, zbierane o świcie po deszczu i świętowane każdej jesieni. Tu spotykają krem z wędzonej burraty, który zbiera ich ziemisty zapach i zamienia go w aksamit, a orzechy dodają chrupkości i tostowego smaku runa leśnego. Crostino pachnące spacerem między drzewami, podane na Capri w najjaśniejszą noc roku."],
@@ -967,11 +941,14 @@
   });
   function q(sel){ return document.querySelector(sel); }
   function applyLang(lang){
+    if (!UI[lang]) lang = "it";
     curLang = lang; var t = T();
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === "nap" ? "nap" : lang;
     document.querySelectorAll(".langbtn").forEach(function(b){
       var on = b.getAttribute("data-lang") === lang;
-      b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
     });
     q(".kicker").textContent = t.kicker;
     q("h1").innerHTML = t.title1 + '<br><span class="gold">' + t.titleGold + "</span>";
@@ -1025,8 +1002,17 @@
     if (scrim.classList.contains("open")) fill(cur);
     drawFrame(); tickCount();
   }
-  document.querySelectorAll(".langbtn").forEach(function(b){
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll(".langbtn"));
+  langBtns.forEach(function(b, i){
     b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
+    b.addEventListener("keydown", function(e){
+      var next = null;
+      if (e.key === "ArrowRight") next = langBtns[(i + 1) % langBtns.length];
+      else if (e.key === "ArrowLeft") next = langBtns[(i - 1 + langBtns.length) % langBtns.length];
+      else if (e.key === "Home") next = langBtns[0];
+      else if (e.key === "End") next = langBtns[langBtns.length - 1];
+      if (next){ e.preventDefault(); applyLang(next.getAttribute("data-lang")); next.focus(); }
+    });
   });
   applyLang("it");
 })();
