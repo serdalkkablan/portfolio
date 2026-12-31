@@ -158,6 +158,26 @@
   .vote-row .vcount small{display:block; font-family:Jost,sans-serif; font-weight:500; font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
   .vote-total{text-align:center; font-style:italic; font-weight:600; color:var(--muted); font-size:1.2rem; margin:16px 0 0}
   .vote-total b{color:var(--gold2)}
+  .vote-remaining{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 16px;
+    max-width:560px; margin:22px auto 0; padding:13px 18px; border:1px solid rgba(212,175,90,.55);
+    background:rgba(3,14,28,.55); border-radius:999px; text-align:center}
+  .vote-remaining .remaining-label{font-family:Jost,sans-serif; font-size:.92rem; font-weight:600;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--gold2)}
+  .vote-pips{display:inline-flex; gap:7px; align-items:center}
+  .vote-pip{width:15px; height:15px; border-radius:50%; border:2px solid var(--gold);
+    background:linear-gradient(180deg,var(--gold2),var(--lemon)); box-shadow:0 2px 7px rgba(0,0,0,.45)}
+  .vote-pip.used{background:transparent; opacity:.38; box-shadow:none}
+  .vote-status{text-align:center; font-style:italic; font-weight:600; color:var(--muted);
+    font-size:1.12rem; line-height:1.35; margin:12px auto 0; max-width:560px}
+  .vote-row.own{border-color:var(--gold2); background:rgba(245,197,24,.13);
+    box-shadow:0 0 0 1px rgba(240,212,138,.75) inset}
+  .vote-row:disabled{cursor:default}
+  .vote-row:disabled:not(.own){opacity:.72}
+  .vote-row.pending{opacity:.78}
+  .vote-row .own-votes[hidden]{display:none}
+  .vote-row .own-votes{display:inline-block; font-family:Jost,sans-serif; font-size:.72rem; font-weight:600;
+    letter-spacing:.1em; text-transform:uppercase; color:#231a05; background:linear-gradient(180deg,var(--gold2),var(--gold));
+    border-radius:999px; padding:3px 8px; margin-left:8px; white-space:nowrap; vertical-align:2px}
 
   /* photo frame */
   .photo-box{text-align:center; max-width:640px; margin:24px auto 0; padding:24px 16px 26px;
@@ -446,11 +466,18 @@
       <div class="sec-head">
         <div class="no">A voi la parola</div>
         <h2>Il piatto preferito</h2>
-        <p>Assaggiate tutto, poi votate il vostro piatto del cuore. I voti si contano solo su questo telefono, per questa sera. Chi vince la serata?</p>
+        <p>Assaggiate tutto, poi distribuite i vostri 5 voti come volete, anche sullo stesso piatto. I risultati sono condivisi: tutti vedono lo stesso conteggio. Chi vince la serata?</p>
         <div class="sec-orn" aria-hidden="true"><span>✦</span></div>
       </div>
+      <div class="vote-remaining" id="vote-remaining" aria-live="polite">
+        <span class="remaining-label" id="vote-remaining-label">Hai 5 voti da usare</span>
+        <span class="vote-pips" id="vote-pips" aria-hidden="true">
+          <span class="vote-pip"></span><span class="vote-pip"></span><span class="vote-pip"></span><span class="vote-pip"></span><span class="vote-pip"></span>
+        </span>
+      </div>
+      <p class="vote-status" id="vote-status" aria-live="polite" hidden></p>
       <div class="vote-list" id="vote-list"></div>
-      <p class="vote-total" id="vote-total">Ancora nessun voto — il primo tocco è vostro.</p>
+      <p class="vote-total" id="vote-total">Carico i risultati condivisi…</p>
     </section>
 
     <section aria-label="Foto ricordo">
@@ -548,10 +575,14 @@
       secP:["Cinque assaggi da condividere, tra l'orto, il bosco e la tavola di Capri.",
         "Dalla Polonia il rosso della barbabietola, dall'Italia le lenticchie della fortuna.",
         "Dal palazzo del sultano alla tavola di Capri: l'Hünkâr Beğendi, e non solo.",
-        "Assaggiate tutto, poi votate il vostro piatto del cuore. I voti si contano solo su questo telefono, per questa sera. Chi vince la serata?",
+        "Assaggiate tutto, poi distribuite i vostri 5 voti come volete, anche sullo stesso piatto. I risultati sono condivisi: tutti vedono lo stesso conteggio. Chi vince la serata?",
         "Scattate una foto, mettetela nella cornice ai limoni di Capri e scaricatela.",null],
       voteTotal0:"Ancora nessun voto — il primo tocco è vostro.",voteLeader:"In testa: ",voteTie:"Pareggio in testa: ",
-      voteTail1:" — 1 voto finora, contati su questo telefono.",voteTailN:" — {n} voti finora, contati su questo telefono.",
+      voteTail1:" — 1 voto finora.",voteTailN:" — {n} voti finora.",
+      voteRemaining1:"Hai 1 voto da usare",voteRemainingN:"Hai {n} voti da usare",voteRemaining0:"Hai usato tutti i 5 voti",
+      voteOwn:"Tuoi voti: {n}",voteLoading:"Carico i risultati condivisi…",
+      votePartial:"Alcuni risultati condivisi non sono ancora arrivati.",
+      voteError:"Il voto non è partito: riprova tra un attimo.",
       voteFor:"Vota ",crown:"✦ In testa",votesWord:"voti",photoBtn:"Scatta o scegli foto",downloadBtn:"Scarica la foto",
       toastBoxP:"Calici in alto, tutti insieme: toccate il pulsante e che i fuochi comincino.",toastBoxBtn:"Cin cin — Buon 2027!",
       footerBig:"Buon Anno!",footerP:"Che il 2027 vi porti tavole piene, amici veri e tanti limoni di Capri. Cin cin!",
@@ -573,10 +604,14 @@
       secP:["Pięć smaków do wspólnego smakowania, między ogrodem, lasem a stołem na Capri.",
         "Z Polski czerwień buraków, z Włoch soczewica na szczęście.",
         "Z pałacu sułtana na stół na Capri: Hünkâr Beğendi i nie tylko.",
-        "Spróbujcie wszystkiego, a potem zagłosujcie na danie najbliższe sercu. Głosy zliczane są tylko na tym telefonie i tylko dziś wieczorem. Które danie wygra ten wieczór?",
+        "Spróbujcie wszystkiego, a potem rozdzielcie swoje 5 głosów, jak chcecie — także na to samo danie. Wyniki są wspólne: wszyscy widzą ten sam licznik. Które danie wygra ten wieczór?",
         "Zróbcie zdjęcie, włóżcie je w cytrynową ramkę z Capri i pobierzcie.",null],
       voteTotal0:"Jeszcze nikt nie głosował — pierwszy głos należy do Was.",voteLeader:"Na prowadzeniu: ",voteTie:"Remis na prowadzeniu: ",
-      voteTail1:" — 1 głos do tej pory, liczony na tym telefonie.",voteTailN:" — {n} głosów do tej pory, liczonych na tym telefonie.",
+      voteTail1:" — 1 głos do tej pory.",voteTailN:" — {n} głosów do tej pory.",
+      voteRemaining1:"Pozostałe głosy: 1",voteRemainingN:"Pozostałe głosy: {n}",voteRemaining0:"Wykorzystaliście wszystkie 5 głosów",
+      voteOwn:"Twoje głosy: {n}",voteLoading:"Ładuję wspólne wyniki…",
+      votePartial:"Niektóre wspólne wyniki jeszcze nie dotarły.",
+      voteError:"Głos nie został wysłany: spróbujcie ponownie za chwilę.",
       voteFor:"Mój głos: ",crown:"✦ Na prowadzeniu",votesWord:"głosów",photoBtn:"Zrób lub wybierz zdjęcie",downloadBtn:"Pobierz zdjęcie",
       toastBoxP:"Kieliszki w górę, wszyscy razem: dotknijcie przycisku i niech zacznie się pokaz fajerwerków.",toastBoxBtn:"Za zdrowie i pomyślny 2027!",
       footerBig:"Szczęśliwego Nowego Roku!",footerP:"Niech 2027 przyniesie Wam pełne stoły, prawdziwych przyjaciół i mnóstwa cytryn z Capri. Na zdrowie!",
@@ -598,10 +633,14 @@
       secP:["Bostan, orman ve Capri sofrasından paylaşmalık beş lezzet.",
         "Polonya'dan pancarın kırmızısı, İtalya'dan bereket mercimeği.",
         "Sultanın sarayından Capri sofrasına: Hünkâr Beğendi ve daha fazlası.",
-        "Her şeyi tadın, sonra gönlünüzdeki yemeğe oy verin. Oylar yalnızca bu telefonda, bu akşam için sayılıyor. Gecenin galibi kim olacak?",
+        "Her şeyi tadın, sonra 5 oyunuzu istediğiniz gibi dağıtın; aynı yemeğe birden çok oy da verebilirsiniz. Sonuçlar ortak: herkes aynı sayımı görüyor. Gecenin galibi kim olacak?",
         "Bir fotoğraf çekin, Capri limonlu çerçeveye koyun ve indirin.",null],
       voteTotal0:"Henüz oy yok — ilk dokunuş sizin.",voteLeader:"Önde: ",voteTie:"Beraberlik: ",
-      voteTail1:" — şimdiye kadar 1 oy, bu telefonda sayılıyor.",voteTailN:" — şimdiye kadar {n} oy, bu telefonda sayılıyor.",
+      voteTail1:" — şimdiye kadar 1 oy.",voteTailN:" — şimdiye kadar {n} oy.",
+      voteRemaining1:"Kalan oy: 1",voteRemainingN:"Kalan oy: {n}",voteRemaining0:"5 oyun tamamını kullandın",
+      voteOwn:"Senin oyların: {n}",voteLoading:"Ortak sonuçlar yükleniyor…",
+      votePartial:"Bazı ortak sonuçlar henüz gelmedi.",
+      voteError:"Oy gönderilemedi: birazdan tekrar dene.",
       voteFor:"Oy ver: ",crown:"✦ Önde",votesWord:"oy",photoBtn:"Fotoğraf çek veya seç",downloadBtn:"Fotoğrafı indir",
       toastBoxP:"Kadehler havaya, hep birlikte: butona basın ve havai fişekler başlasın.",toastBoxBtn:"Şerefe, mutlu yıllar 2027!",
       footerBig:"Mutlu Yıllar!",footerP:"2027 size dolu sofralar, gerçek dostlar ve bol bol Capri limonu getirsin. Şerefe!",
@@ -623,10 +662,14 @@
       secP:["Cinche assagge da spartì, tra l'uorto, 'o bosco e 'a tavula 'e Capri. Addò magnano duje ponno magnà pure tre.",
         "'E chiacchiere nun jencheno 'a panza: d''a Pulonia 'o russo d''a barbabietola, d''Italia 'e lenticchie d''a fortuna. Magnamm'!",
         "D''o palazzo d''o Sultano 'ncopp' 'a tavula 'e Capri: l'Hünkâr Beğendi, e nun sulo chisto. Meglio murì sazzio ca campà diuno.",
-        "Assaggiate tutto, po' vutate 'o piatto d''o core vuosto. 'E vote se contano sulo 'ncopp' a stu telefono, pe' stanotte. Chi vence 'a serata? E vutate cu' calma: chi tròppo vo' magnà s'affòca!",
+        "Assaggiate tutto, po' spartite 'e 5 vote vuoste comme vulite, pure 'ncopp' 'o stesso piatto. 'E risultate so' condivise: tutte vedono 'o stesso cunto. Chi vence 'a serata? E vutate cu' calma: chi tròppo vo' magnà s'affòca!",
         "Uè, guagliò! Facite na foto, mettitela dint' 'a curnice 'e limune 'e Capri e scaricatela.",null],
       voteTotal0:"Ancora nisciuno voto — uè, guagliò, 'o primmo tucco è 'o vuosto!",voteLeader:"Annanz' a tutte: ",voteTie:"Pareggio annanze: ",
-      voteTail1:" — 1 voto fin' a mo', cuntato 'ncopp' a stu telefono.",voteTailN:" — {n} vote fin' a mo', cuntate 'ncopp' a stu telefono.",
+      voteTail1:" — 1 voto fin' a mo'.",voteTailN:" — {n} vote fin' a mo'.",
+      voteRemaining1:"Vote rimaste: 1",voteRemainingN:"Vote rimaste: {n}",voteRemaining0:"He' usato tutte e 5 'e vote: bravo, guagliò!",
+      voteOwn:"Vote tuoie: {n}",voteLoading:"Stò caricanno 'e risultate condivise…",
+      votePartial:"Cierte risultate condivise nun so' ancora arrivate.",
+      voteError:"'O voto nun è partito: pruova n'ata vota tra nu poco.",
       voteFor:"Vota ",crown:"✦ Annanze",votesWord:"vote",photoBtn:"Fa' o sciglie 'a foto",downloadBtn:"Scarica 'a foto",
       toastBoxP:"Dicette Pulecenella: Armammece e partite! Alzate 'e calice, tutte 'nzieme: tuccate 'o buttone e facite accumincià 'e fuoche.",toastBoxBtn:"Cin cin — Buon 2027, guagliù!",
       footerBig:"Buon Anno, guagliù!",footerP:"Ca 'o 2027 ve porta tavule chiene, amice vere e tante limune 'e Capri. 'A cucina piccerella fa 'a casa granne. Statte buono! Cin cin!",
@@ -851,9 +894,60 @@
     musicBtn.textContent = T().musicOn;
   });
 
-  /* ---------- vote for favourite dish (counted on this phone, this evening) ---------- */
-  var votes = dishes.map(function(){ return 0; });
+  /* ---------- shared vote for favourite dish: 5 votes per phone ---------- */
+  var VOTE_NAMESPACE = "casa-caso-capri-2026-x7k2";
+  var VOTE_API = "https://abacus.jasoncameron.dev";
+  var MAX_VOTES = 5;
+  var OWN_VOTES_KEY = VOTE_NAMESPACE + ":own-votes";
+  var COUNTS_KEY = VOTE_NAMESPACE + ":counts";
+  function storageGet(key){
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function storageSet(key, value){
+    try { window.localStorage.setItem(key, value); } catch (e) {}
+  }
+  function cleanVoteArray(raw, allowNull){
+    var parsed;
+    try { parsed = JSON.parse(raw); } catch (e) { return null; }
+    if (!Array.isArray(parsed) || parsed.length !== dishes.length) return null;
+    return parsed.map(function(value){
+      if (allowNull && value === null) return null;
+      value = Number(value);
+      return isFinite(value) && value >= 0 ? Math.floor(value) : (allowNull ? null : 0);
+    });
+  }
+  var ownVotes = cleanVoteArray(storageGet(OWN_VOTES_KEY), false) ||
+    dishes.map(function(){ return 0; });
+  (function trimOwnVotes(){
+    var excess = ownVotes.reduce(function(a,b){ return a+b; }, 0) - MAX_VOTES;
+    for (var i = ownVotes.length - 1; i >= 0 && excess > 0; i--){
+      var take = Math.min(ownVotes[i], excess);
+      ownVotes[i] -= take; excess -= take;
+    }
+  })();
+  var cachedCounts = cleanVoteArray(storageGet(COUNTS_KEY), true);
+  var sharedCounts = dishes.map(function(_, i){
+    return cachedCounts && cachedCounts[i] !== null ? cachedCounts[i] : 0;
+  });
+  var countsKnown = dishes.map(function(_, i){
+    return !!(cachedCounts && cachedCounts[i] !== null);
+  });
+  var voteBusy = false, pendingVoteIndex = -1, voteError = false;
+  var countsRefreshing = false, countsRefreshQueued = false, countsRefreshSkip = -1;
+  var countsRefreshAttempted = false, countsRefreshTimer = null;
   var voteList = document.getElementById("vote-list"), voteTotal = document.getElementById("vote-total");
+  var voteRemainingLabel = document.getElementById("vote-remaining-label");
+  var votePips = Array.prototype.slice.call(document.querySelectorAll(".vote-pip"));
+  var voteStatus = document.getElementById("vote-status");
+  function remainingVotes(){
+    return Math.max(0, MAX_VOTES - ownVotes.reduce(function(a,b){ return a+b; }, 0));
+  }
+  function saveOwnVotes(){ storageSet(OWN_VOTES_KEY, JSON.stringify(ownVotes)); }
+  function saveCounts(){
+    storageSet(COUNTS_KEY, JSON.stringify(sharedCounts.map(function(n, i){
+      return countsKnown[i] ? n : null;
+    })));
+  }
   var rows = dishes.map(function(d, i){
     var row = document.createElement("button");
     row.className = "vote-row"; row.type = "button";
@@ -861,10 +955,11 @@
     row.setAttribute("aria-label", T().voteFor + name);
     row.innerHTML = '<img class="vthumb" alt="" src="' + d.querySelector(".thumb").getAttribute("src") + '">' +
       '<span class="vmain"><span class="vname"></span><span class="crown" style="display:none"></span>' +
+      '<span class="own-votes" hidden></span>' +
       '<span class="bar" style="display:block"><span class="fill" style="display:block"></span></span></span>' +
-      '<span class="vcount">0<small></small></span>';
+      '<span class="vcount">—<small></small></span>';
     row.querySelector(".vname").textContent = name;
-    row.addEventListener("click", function(){ votes[i]++; renderVotes(); burstAt(row); });
+    row.addEventListener("click", function(){ castVote(i, row); });
     voteList.appendChild(row);
     return row;
   });
@@ -874,18 +969,45 @@
     burst(r.left + r.width / 2, Math.max(60, r.top));
   }
   function renderVotes(){
-    var total = votes.reduce(function(a,b){ return a+b; }, 0);
-    var max = Math.max.apply(null, votes);
+    var remaining = remainingVotes();
+    var allKnown = countsKnown.every(function(known){ return known; });
+    var total = sharedCounts.reduce(function(a,b,i){ return a + (countsKnown[i] ? b : 0); }, 0);
+    var max = Math.max.apply(null, sharedCounts.map(function(n,i){ return countsKnown[i] ? n : 0; }));
+    voteRemainingLabel.textContent = remaining === 0 ? T().voteRemaining0
+      : remaining === 1 ? T().voteRemaining1
+      : T().voteRemainingN.replace("{n}", remaining);
+    votePips.forEach(function(pip, i){ pip.classList.toggle("used", i >= remaining); });
+    voteStatus.hidden = !voteError;
+    voteStatus.textContent = voteError ? T().voteError : "";
+    voteList.setAttribute("aria-busy", voteBusy ? "true" : "false");
     rows.forEach(function(row, i){
-      row.querySelector(".fill").style.width = (max ? Math.round(votes[i] / max * 100) : 0) + "%";
-      row.querySelector(".vcount").firstChild.textContent = votes[i];
-      row.querySelector(".vcount small").textContent = curLang === "pl" ? plVotes(votes[i]) : T().votesWord;
-      var win = total > 0 && votes[i] === max;
+      var ownText = T().voteOwn.replace("{n}", ownVotes[i]);
+      row.querySelector(".fill").style.width =
+        (countsKnown[i] && max ? Math.round(sharedCounts[i] / max * 100) : 0) + "%";
+      row.querySelector(".vcount").firstChild.textContent = countsKnown[i] ? sharedCounts[i] : "—";
+      row.querySelector(".vcount small").textContent = curLang === "pl" && countsKnown[i]
+        ? plVotes(sharedCounts[i]) : T().votesWord;
+      var win = allKnown && total > 0 && sharedCounts[i] === max;
       row.classList.toggle("winner", win);
-      row.querySelector(".crown").style.display = win ? "" : "none";
+      row.classList.toggle("own", ownVotes[i] > 0);
+      row.classList.toggle("pending", voteBusy && pendingVoteIndex === i);
+      row.disabled = voteBusy || remaining === 0;
+      var crown = row.querySelector(".crown");
+      crown.textContent = T().crown;
+      crown.style.display = win ? "" : "none";
+      var ownBadge = row.querySelector(".own-votes");
+      ownBadge.hidden = ownVotes[i] === 0;
+      ownBadge.textContent = ownText;
+      row.setAttribute("aria-label", T().voteFor + dishes[i].querySelector("h3").textContent +
+        (ownVotes[i] > 0 ? ". " + ownText : ""));
     });
+    if (!allKnown){
+      voteTotal.textContent = countsRefreshing || !countsRefreshAttempted
+        ? T().voteLoading : T().votePartial;
+      return;
+    }
     if (!total){ voteTotal.textContent = T().voteTotal0; return; }
-    var leaders = dishes.filter(function(_, i){ return votes[i] === max; })
+    var leaders = dishes.filter(function(_, i){ return sharedCounts[i] === max; })
       .map(function(d){ return d.querySelector("h3").textContent; });
     voteTotal.innerHTML = "";
     var b = document.createElement("b");
@@ -894,7 +1016,93 @@
     voteTotal.appendChild(document.createTextNode(total === 1 ? T().voteTail1
       : T().voteTailN.replace("{n}", total).replace("głosów", curLang === "pl" ? plVotes(total) : "głosów")));
   }
+  function counterUrl(action, i){
+    return VOTE_API + "/" + action + "/" + encodeURIComponent(VOTE_NAMESPACE) + "/dish-" + (i + 1);
+  }
+  function fetchCounter(action, i){
+    return new Promise(function(resolve){
+      var done = false;
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (controller) controller.abort(); }, 10000);
+      function finish(result){
+        if (done) return;
+        done = true; clearTimeout(timer); resolve(result);
+      }
+      var options = {method:"GET", cache:"no-store", credentials:"omit",
+        headers:{Accept:"application/json"}};
+      if (controller) options.signal = controller.signal;
+      fetch(counterUrl(action, i), options).then(function(res){
+        if (action === "get" && res.status === 404){
+          finish({ok:true, value:0, status:404}); return;
+        }
+        if (!res.ok){ finish({ok:false, status:res.status}); return; }
+        res.json().then(function(data){
+          var value = data ? Number(data.value) : NaN;
+          if (isFinite(value) && value >= 0){
+            finish({ok:true, value:Math.floor(value), status:res.status});
+          } else {
+            finish({ok:false, status:res.status});
+          }
+        }).catch(function(){ finish({ok:false, status:res.status}); });
+      }).catch(function(){ finish({ok:false, status:0}); });
+    });
+  }
+  function wait(ms){ return new Promise(function(resolve){ setTimeout(resolve, ms); }); }
+  async function refreshCounts(skipIndex){
+    if (countsRefreshing){
+      countsRefreshQueued = true; countsRefreshSkip = skipIndex; return;
+    }
+    countsRefreshing = true; countsRefreshAttempted = true; renderVotes();
+    var first = true;
+    for (var i = 0; i < dishes.length; i++){
+      if (i === skipIndex) continue;
+      if (!first) await wait(300);
+      first = false;
+      var result = await fetchCounter("get", i);
+      if (result.ok){
+        sharedCounts[i] = countsKnown[i]
+          ? Math.max(sharedCounts[i], result.value) : result.value;
+        countsKnown[i] = true; saveCounts(); renderVotes();
+      } else if (result.status === 429){
+        await wait(1100);
+      }
+    }
+    countsRefreshing = false; renderVotes();
+    if (countsRefreshQueued){
+      var skip = countsRefreshSkip;
+      countsRefreshQueued = false; countsRefreshSkip = -1;
+      refreshCounts(skip);
+    }
+  }
+  function scheduleCountsRefresh(skipIndex, delay){
+    if (countsRefreshTimer) clearTimeout(countsRefreshTimer);
+    countsRefreshTimer = setTimeout(function(){
+      countsRefreshTimer = null;
+      refreshCounts(skipIndex);
+    }, delay);
+  }
+  async function castVote(i, row){
+    if (voteBusy || remainingVotes() <= 0) return;
+    voteBusy = true; pendingVoteIndex = i; voteError = false; renderVotes();
+    var result = await fetchCounter("hit", i);
+    var succeeded = false;
+    if (result.ok){
+      succeeded = true;
+      ownVotes[i]++; saveOwnVotes();
+      sharedCounts[i] = countsKnown[i]
+        ? Math.max(sharedCounts[i] + 1, result.value) : result.value;
+      countsKnown[i] = true; saveCounts();
+    } else {
+      voteError = true;
+    }
+    voteBusy = false; pendingVoteIndex = -1; renderVotes();
+    if (succeeded){
+      burstAt(row);
+      scheduleCountsRefresh(i, remainingVotes() === 0 ? 700 : 3000);
+    }
+  }
   renderVotes();
+  refreshCounts(-1);
 
   /* ---------- Capri lemon photo frame ---------- */
   var fc = document.getElementById("frame-canvas"), fx = fc.getContext("2d");
