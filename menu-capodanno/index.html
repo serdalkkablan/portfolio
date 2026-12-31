@@ -461,6 +461,8 @@
   </div>
 </div>
 
+<audio id="music-audio" src="https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4c/Tarantella.ogg/Tarantella.ogg.mp3" loop preload="none"></audio>
+
 <script>
 (function(){
   "use strict";
@@ -599,45 +601,29 @@
     if (e.key === "ArrowRight") fill(cur+1);
   });
 
-  /* ---------- music: gentle Italian tarantella, synthesized ---------- */
-  var audio = null, musicTimer = null, musicOn = false, step = 0;
-  var NOTE = {G3:196,A3:220,B3:246.9,C4:261.6,D4:293.7,E4:329.6,F4:349.2,G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,G5:784};
-  /* cheerful mandolin-style melody in G major, 6/8 feel */
-  var MEL = ["G4","B4","D5","B4","G4","B4","C5","B4","A4","B4","G4",null,
-             "G4","B4","D5","B4","E5","D5","C5","B4","A4","B4","G4",null,
-             "D5","D5","C5","B4","A4","B4","C5","A4","G4","A4","B4",null,
-             "G4","B4","D5","G5","E5","D5","C5","B4","A4",null,"G4",null];
-  var BASS = ["G3",null,null,"D4",null,null,"G3",null,null,"D4",null,null,
-              "G3",null,null,"D4",null,null,"C4",null,null,"D4",null,null,
-              "G3",null,null,"D4",null,null,"C4",null,null,"D4",null,null,
-              "G3",null,null,"D4",null,null,"G3",null,"D4",null,"G3",null];
-  function pluck(freq, vol, dur){
-    var t = audio.currentTime;
-    var o = audio.createOscillator(), g = audio.createGain();
-    o.type = "triangle"; o.frequency.value = freq;
-    var o2 = audio.createOscillator(), g2 = audio.createGain();
-    o2.type = "sine"; o2.frequency.value = freq * 2; g2.gain.value = 0.35;
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vol, t + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(audio.destination);
-    o.start(t); o2.start(t); o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
-  }
-  function musicStep(){
-    var m = MEL[step % MEL.length], b = BASS[step % BASS.length];
-    if (m) pluck(NOTE[m], 0.11, 0.55);
-    if (b) pluck(NOTE[b], 0.07, 0.8);
-    step++;
-  }
+  /* ---------- music: Tarantella Napoletana, Air Force Strings (public domain, Wikimedia Commons) ---------- */
   var musicBtn = document.getElementById("btn-music");
+  var musicAudio = document.getElementById("music-audio");
+  musicAudio.volume = 0.35;
   musicBtn.addEventListener("click", function(){
-    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === "suspended") audio.resume();
-    musicOn = !musicOn;
-    musicBtn.setAttribute("aria-pressed", musicOn ? "true" : "false");
-    musicBtn.textContent = musicOn ? "Musica: sì" : "Musica";
-    if (musicOn){ step = 0; musicStep(); musicTimer = setInterval(musicStep, 300); }
-    else { clearInterval(musicTimer); musicTimer = null; }
+    if (musicAudio.paused){
+      musicAudio.play().then(function(){
+        musicBtn.setAttribute("aria-pressed", "true");
+        musicBtn.textContent = "Musica: sì";
+      }).catch(function(){});
+    } else {
+      musicAudio.pause();
+      musicBtn.setAttribute("aria-pressed", "false");
+      musicBtn.textContent = "Musica";
+    }
+  });
+  musicAudio.addEventListener("pause", function(){
+    musicBtn.setAttribute("aria-pressed", "false");
+    musicBtn.textContent = "Musica";
+  });
+  musicAudio.addEventListener("play", function(){
+    musicBtn.setAttribute("aria-pressed", "true");
+    musicBtn.textContent = "Musica: sì";
   });
 
   /* ---------- vote for favourite dish (counted on this phone, this evening) ---------- */
